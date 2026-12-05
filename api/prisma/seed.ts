@@ -154,8 +154,38 @@ async function main() {
       },
     });
   }
+  // Create or retrieve the three library spaces.
+  const spaces = [
+    {
+      name: 'Study Room',
+      description: 'A quiet space for individual study.',
+      capacity: 4,
+    },
+    {
+      name: 'Discussion Room',
+      description: 'A shared space for group discussions.',
+      capacity: 8,
+    },
+    {
+      name: 'Computer Lab',
+      description: 'A space equipped for computer-based study.',
+      capacity: 20,
+    },
+  ];
 
-  console.log(`Seed completed: ${genreNames.length} genres and ${books.length} books.`);
+  for (const space of spaces) {
+    await prisma.space.upsert({
+      where: { name: space.name },
+      update: {
+        description: space.description,
+        capacity: space.capacity,
+      },
+      create: space,
+    });
+  }
+
+  console.log(`Seed completed: ${genreNames.length} genres, ${books.length} books and ${spaces.length} spaces.`);
+
 }
 
 main()

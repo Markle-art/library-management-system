@@ -1,7 +1,10 @@
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000';
 
 function SpaceBookingPage() {
+  const [spaces, setSpaces] = useState([]);
   const [formData, setFormData] = useState({
     space: '',
     date: '',
@@ -10,6 +13,35 @@ function SpaceBookingPage() {
   });
 
   const [message, setMessage] = useState('');
+  const [isLoading, setIsLoading] = useState(true);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
+  useEffect(() => {
+    async function loadSpaces() {
+      try {
+        const token = localStorage.getItem('access_token');
+
+        const response = await fetch(`${API_URL}/bookings/spaces`, {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        });
+
+        if (!response.ok) {
+          throw new Error('Could not load library spaces.');
+        }
+
+        const data = await response.json();
+        setSpaces(data);
+      } catch (error) {
+        setMessage(error.message);
+      } finally {
+        setIsLoading(false);
+      }
+    }
+
+    loadSpaces();
+  }, []);
 
   function handleChange(event) {
     setFormData({
@@ -20,7 +52,7 @@ function SpaceBookingPage() {
     setMessage('');
   }
 
-  function handleSubmit(event) {
+  async function handleSubmit(event) {
     event.preventDefault();
 
     if (formData.endTime <= formData.startTime) {
@@ -28,9 +60,57 @@ function SpaceBookingPage() {
       return;
     }
 
-    setMessage(
-      'Your booking details have been captured. Booking submission will be available when the backend booking API is implemented.',
+    const token = localStorage.getItem('access_token');
+
+    if (!token) {
+      setMessage('Please log in to book a space.');
+      return;
+    }
+
+    const startTime = new Date(
+      `${formData.date}T${formData.startTime}`,
     );
+    const endTime = new Date(
+      `${formData.date}T${formData.endTime}`,
+    );
+
+    setIsSubmitting(true);
+    setMessage('');
+
+    try {
+      const response = await fetch(`${API_URL}/bookings`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({
+          spaceId: Number(formData.space),
+          startTime: startTime.toISOString(),
+          endTime: endTime.toISOString(),
+        }),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(
+          data.message || 'Booking could not be created.',
+        );
+      }
+
+      setMessage('Your booking has been submitted successfully!');
+      setFormData({
+        space: '',
+        date: '',
+        startTime: '',
+        endTime: '',
+      });
+    } catch (error) {
+      setMessage(error.message);
+    } finally {
+      setIsSubmitting(false);
+    }
   }
 
   return (
@@ -55,11 +135,16 @@ function SpaceBookingPage() {
           value={formData.space}
           onChange={handleChange}
           required
+          disabled={isLoading || spaces.length === 0}
         >
-          <option value="">Choose a space</option>
-          <option value="Study Room">Study Room</option>
-          <option value="Discussion Room">Discussion Room</option>
-          <option value="Computer Lab">Computer Lab</option>
+          <option value="">
+            {isLoading ? 'Loading spaces...' : 'Choose a space'}
+          </option>
+          {spaces.map((space) => (
+            <option key={space.id} value={space.id}>
+              {space.name} (Capacity: {space.capacity})
+            </option>
+          ))}
         </select>
 
         <label htmlFor="date">Booking date</label>
@@ -93,7 +178,9 @@ function SpaceBookingPage() {
           required
         />
 
-        <button type="submit">Review Booking</button>
+        <button type="submit" disabled={isLoading || isSubmitting}>
+          {isSubmitting ? 'Submitting...' : 'Submit Booking'}
+        </button>
       </form>
     </main>
   );
