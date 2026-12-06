@@ -1,31 +1,79 @@
-# Library Management System
+# The Reading Room — Library Management System
 
-A full-stack Library Management System built with **NestJS, React, Prisma ORM, and PostgreSQL**. The application provides a REST API for managing books and genres, user authentication and role-based authorization, and a React interface for browsing, searching, and viewing book details.
+A full-stack Library Management System built with **NestJS, React, Prisma ORM, and PostgreSQL**. The application provides book discovery, user authentication, borrowing workflows, reading lists, study-space reservations, and librarian administration.
+
+**Live Application:** https://library-management-system-wheat-eta.vercel.app/
+
+**Backend API:** https://library-management-system-2qbl.onrender.com
+
+**GitHub Repository:** https://github.com/Markle-art/library-management-system
+
+## Project Overview
+
+The Reading Room is designed to improve access to library resources and make library operations easier for patrons and librarians.
+
+The system supports two user roles:
+
+- **Patron:** Browse books, maintain a reading list, request books, and reserve study spaces.
+- **Librarian:** Manage books and genres, review borrowing requests, update borrowing statuses, and manage study-space bookings.
+
+## Sustainable Development Goal Alignment
+
+This project supports **United Nations Sustainable Development Goal 4 (Quality Education)**.
+
+It contributes to this goal by providing a digital platform that makes educational resources easier to discover and access. Its borrowing workflow and study-space booking functionality also support organized access to learning materials and study facilities.
 
 ## Features
 
-### Backend
-- RESTful API built with NestJS.
-- PostgreSQL database managed through Prisma ORM.
+### Book Catalog
+- Browse the library catalog.
+- Search books by title or author.
+- Filter books by genre.
+- Paginated book listings.
+- View individual book details.
+
+### Authentication and Authorization
 - User registration and login.
 - Password hashing with bcrypt.
 - JWT-based authentication.
-- Role-based authorization for patrons and librarians.
-- Book and genre management.
-- Book search by title and author.
-- Filtering books by genre.
-- Pagination for book listings.
-- Input validation and API request throttling.
+- Role-based access control for patrons and librarians.
+- Protected librarian operations.
 
-### Frontend
-- React application built with Vite.
-- Responsive library catalog.
-- Search books by title or author.
-- Filter books by genre.
-- Debounced search input.
-- Individual book detail pages.
-- Loading, error, and empty-result states.
-- Client-side routing with React Router.
+### Reading List
+- Add books to a personal reading list.
+- Remove books from the reading list.
+- Prevent duplicate entries.
+- Persist the reading list using browser local storage.
+
+### Borrow Tracking
+- Patrons can submit borrowing requests.
+- Librarians can view borrowing requests.
+- Librarians can approve or reject requests.
+- Borrowing status can be updated through the borrowing lifecycle.
+- Late returns can incur calculated fines.
+
+### Study-Space Booking
+- View available study spaces.
+- Submit study-space booking requests.
+- View bookings as a librarian.
+- Update booking statuses.
+- Prevent overlapping bookings for the same space.
+
+### Librarian Dashboard
+- Manage books.
+- Manage genres.
+- Review borrowing requests.
+- Update borrowing statuses.
+- Manage study-space bookings.
+
+## Advanced Features
+
+The project extends beyond a basic library catalog through its borrowing and study-space management workflows.
+
+Two important capabilities are:
+
+1. **Borrow lifecycle and fine calculation:** Borrowing requests can progress through different statuses, with fines calculated for overdue returns.
+2. **Study-space conflict prevention:** The booking service checks for overlapping reservations to prevent conflicting bookings for the same study space.
 
 ## Technology Stack
 
@@ -40,90 +88,72 @@ A full-stack Library Management System built with **NestJS, React, Prisma ORM, a
 | JWT | Authentication |
 | bcrypt | Password hashing |
 | React Router | Frontend navigation |
+| Jest | Backend testing |
 
 ## Project Structure
 
-The repository is organized into two main applications: `api` and `client`.
-
 ```text
 library-management-system/
-|-- README.md
-|-- docs/
-|   `-- postman_collection.json
-|-- api/
-|   |-- prisma/
-|   |   |-- migrations/
-|   |   |-- schema.prisma
-|   |   `-- seed.ts
-|   |-- src/
-|   |   |-- auth/
-|   |   |   |-- dto/
-|   |   |   |-- auth.controller.ts
-|   |   |   |-- auth.service.ts
-|   |   |   |-- jwt-auth.guard.ts
-|   |   |   |-- jwt.strategy.ts
-|   |   |   |-- roles.decorator.ts
-|   |   |   `-- roles.guard.ts
-|   |   |-- books/
-|   |   |   |-- dto/
-|   |   |   |-- books.controller.ts
-|   |   |   `-- books.service.ts
-|   |   |-- genres/
-|   |   |   |-- dto/
-|   |   |   |-- genres.controller.ts
-|   |   |   `-- genres.service.ts
-|   |   |-- prisma/
-|   |   |   |-- prisma.module.ts
-|   |   |   `-- prisma.service.ts
-|   |   |-- app.module.ts
-|   |   `-- main.ts
-|   |-- .env.example
-|   |-- package.json
-|   `-- prisma.config.ts
-`-- client/
-    |-- public/
-    `-- src/
-        |-- assets/
-        |-- components/
-        |   |-- BookCard.jsx
-        |   |-- BookGrid.jsx
-        |   `-- SearchBar.jsx
-        |-- pages/
-        |   |-- HomePage.jsx
-        |   `-- BookDetail.jsx
-        |-- App.jsx
-        |-- App.css
-        |-- index.css
-        `-- main.jsx
+├── README.md
+├── .gitignore
+├── docs/
+│   └── postman_collection.json
+├── api/
+│   ├── prisma/
+│   │   ├── migrations/
+│   │   ├── schema.prisma
+│   │   └── seed.ts
+│   ├── src/
+│   │   ├── auth/
+│   │   ├── books/
+│   │   ├── genres/
+│   │   ├── borrow-requests/
+│   │   ├── bookings/
+│   │   ├── prisma/
+│   │   ├── app.module.ts
+│   │   └── main.ts
+│   ├── test/
+│   ├── .env.example
+│   └── package.json
+└── client/
+    ├── public/
+    ├── src/
+    │   ├── components/
+    │   ├── context/
+    │   ├── pages/
+    │   ├── App.jsx
+    │   └── main.jsx
+    ├── .env.example
+    └── package.json
 ```
 
 ## Database Design
 
-The database uses a relational model with PostgreSQL and Prisma.
+The application uses PostgreSQL with Prisma ORM.
 
-The main models are:
+The database includes the following main entities:
 
-- **User:** Stores user information, including email, password hash, and role.
+- **User:** Stores account information, password hashes, and user roles.
 - **Genre:** Stores book genre information.
-- **Book:** Stores book information and references its associated genre.
+- **Book:** Stores book details and references its genre.
+- **BorrowRequest:** Tracks patron borrowing requests and their statuses.
+- **Space:** Stores study-space information.
+- **Booking:** Stores study-space reservations, their time ranges, and statuses.
 
-The `Role` enum defines two roles:
+The `Role` enum distinguishes between `PATRON` and `LIBRARIAN`.
 
-- `PATRON`
-- `LIBRARIAN`
+Borrowing and booking workflows use their respective status enums to represent their lifecycle.
 
-### Schema Decisions
+### Relational Design
 
-The `Book` model references the `Genre` model through a `genreId` foreign key rather than embedding genre information directly inside each book record.
+Books reference genres through a `genreId` foreign key. This creates a one-to-many relationship in which one genre can contain multiple books.
 
-This design provides several benefits:
+The relational model supports:
 
-1. **Avoiding duplication:** Genre names are stored once rather than repeated across multiple book records.
-2. **Data consistency:** Updating a genre name does not require updating every associated book.
-3. **Referential integrity:** The foreign key ensures that a book references an existing genre.
-4. **Efficient querying:** Prisma relations allow books and their associated genres to be retrieved together.
-
-This establishes a one-to-many relationship: one genre can have multiple books, while each book references one genre.
+- Reduced data duplication.
+- Referential integrity.
+- Consistent updates.
+- Efficient relational queries.
 
 ### Seed Data
 
@@ -131,17 +161,17 @@ The database seed script is located at:
 
 `api/prisma/seed.ts`
 
-It inserts:
-- 4 genres.
-- 16 books distributed across the four genres.
+The seed data includes:
 
-The seed script uses upserts to avoid unnecessarily creating duplicate genre records.
+- 4 genres.
+- 16 books.
+- 3 study spaces.
 
 ## Getting Started
 
 ### Prerequisites
 
-Install the following:
+Install:
 
 - Node.js
 - npm
@@ -166,14 +196,15 @@ npm install
 
 ### 3. Configure environment variables
 
-Create an `.env` file inside `api` using `.env.example` as a template.
+Create an `.env` file inside the `api` directory using `.env.example` as a template.
 
 ```env
 DATABASE_URL="your-postgresql-connection-string"
-JWT_SECRET="your-secret-key"
+JWT_SECRET="your-secure-secret"
+FINE_RATE_PER_DAY=50
 ```
 
-Use your own PostgreSQL connection string and a secure JWT secret. Do not commit the actual `.env` file.
+Use your own PostgreSQL connection string and a secure JWT secret. Never commit actual credentials.
 
 ### 4. Apply database migrations
 
@@ -193,7 +224,7 @@ npx prisma generate
 npx prisma db seed
 ```
 
-The seed configuration is defined in `prisma.config.ts` at the root of the `api` directory.
+The seed configuration is defined in `prisma.config.ts`.
 
 ### 7. Start the backend
 
@@ -201,13 +232,13 @@ The seed configuration is defined in `prisma.config.ts` at the root of the `api`
 npm run start:dev
 ```
 
-The NestJS server listens on:
+The local API is available at:
 
 `http://localhost:3000`
 
 ## Frontend Setup
 
-Open a separate terminal from the repository root.
+Open another terminal from the repository root.
 
 ### 8. Install frontend dependencies
 
@@ -224,19 +255,17 @@ Create a `.env` file inside `client` using `.env.example`.
 VITE_API_URL=http://localhost:3000
 ```
 
-The frontend uses this variable to communicate with the NestJS API.
+The frontend uses this variable to communicate with the backend API.
 
-Do not commit the actual `.env` file.
-
-### 10. Start the React application
+### 10. Start the frontend
 
 ```bash
 npm run dev
 ```
 
-Vite displays the local development URL in the terminal.
+Vite will display the local development URL.
 
-### 11. Build for production
+### 11. Build the frontend
 
 ```bash
 npm run build
@@ -244,7 +273,7 @@ npm run build
 
 ## API Overview
 
-The backend exposes REST endpoints for authentication, books, and genres.
+The backend exposes REST endpoints for authentication, books, genres, borrowing, and study-space bookings.
 
 ### Authentication
 
@@ -265,14 +294,6 @@ The backend exposes REST endpoints for authentication, books, and genres.
 
 Book listings support search, genre filtering, and pagination.
 
-Example:
-
-```http
-GET /books?search=python&genreId=1&page=1&limit=10
-```
-
-The listing endpoint returns book data together with pagination metadata.
-
 ### Genres
 
 | Method | Endpoint | Description |
@@ -283,68 +304,99 @@ The listing endpoint returns book data together with pagination metadata.
 | PATCH | `/genres/:id` | Update a genre |
 | DELETE | `/genres/:id` | Delete a genre |
 
-Book creation, updates, and deletion are restricted to librarian accounts. The GenresController does not apply a role guard directly to genre write endpoints. Login requests are rate-limited to 5 attempts per minute.
+Genre write operations are restricted to librarians.
+
+### Borrow Requests
+
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/borrow-requests` | Submit a borrowing request |
+| GET | `/borrow-requests` | Retrieve borrowing requests |
+| PATCH | `/borrow-requests/:id` | Update borrowing status |
+
+Borrowing request submission requires authentication. Librarian authorization is required for administrative operations.
+
+### Study-Space Bookings
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/bookings/spaces` | Retrieve study spaces |
+| POST | `/bookings` | Create a booking |
+| GET | `/bookings` | Retrieve bookings |
+| PATCH | `/bookings/:id/status` | Update booking status |
+
+Booking creation requires authentication, while booking administration is restricted to librarians.
 
 ### API Testing
 
-A Postman collection is available at:
+The Postman collection is available at:
 
 `docs/postman_collection.json`
 
-Import the collection into Postman to test the API endpoints.
+Import it into Postman to test the API endpoints.
 
 ## Frontend Routes
 
-The React application uses React Router.
+The application uses React Router.
 
-| Route | Component | Description |
-|---|---|---|
-| `/` | `HomePage.jsx` | Displays the library catalog |
-| `/books/:id` | `BookDetail.jsx` | Displays individual book details |
+| Route | Description |
+|---|---|
+| `/` | Library catalog |
+| `/books/:id` | Individual book details |
+| `/login` | User login |
+| `/register` | User registration |
+| `/reading-list` | Personal reading list |
+| `/space-booking` | Study-space booking |
+| `/admin` | Librarian dashboard |
+| `/admin/books` | Book administration |
+| `/admin/borrow-requests` | Borrowing administration |
+| `/admin/bookings` | Booking administration |
 
-The catalog retrieves books and genres from the NestJS API. Search requests are debounced to reduce unnecessary API calls, and genre selection filters the displayed books.
+Administrative pages are protected by authentication and role-based access controls.
 
 ## Testing and Validation
 
-The project includes backend validation and testing workflows.
-
-Backend:
+Backend tests:
 
 ```bash
 cd api
 npm test
+npm run test:e2e
 npm run build
 ```
 
-Frontend:
+Frontend production build:
 
 ```bash
 cd client
 npm run build
 ```
 
-The frontend production build has been verified successfully with Vite.
+The project includes unit tests for backend services and controllers, as well as end-to-end testing.
 
-## Prisma and Relational Database Modeling
+## Deployment
 
-Prisma with PostgreSQL uses a relational data model. Related information is stored in separate tables and connected through primary keys and foreign keys.
+The application is deployed using:
 
-For example, books reference genres through `genreId`. This supports referential integrity and reduces duplicated data.
+- **Frontend:** Vercel
+- **Backend:** Render
+- **Database:** Neon PostgreSQL
 
-A document database such as MongoDB can instead embed related information inside documents. This can be useful when related data is usually retrieved together, but it may introduce duplication when the same information is shared across many documents.
+### Live URLs
 
-For this library system, PostgreSQL is suitable because users, books, and genres have clear relationships.
+| Component | URL |
+|---|---|
+| Frontend | https://library-management-system-wheat-eta.vercel.app/ |
+| Backend | https://library-management-system-2qbl.onrender.com |
+| Books API | https://library-management-system-2qbl.onrender.com/books |
 
-## Future Improvements
+Deployment instructions and configuration details are documented in `DEPLOYMENT.md`.
 
-Potential extensions include:
+## Screenshots
 
-- Book borrowing and return tracking.
-- Reservation management.
-- Book reviews and ratings.
-- Advanced catalog filtering.
-- Librarian dashboard.
-- Improved frontend authentication and account management.
+Application screenshots will be maintained in the project documentation under `docs/screenshots/`.
+
+They should demonstrate the catalog, book details, authentication, reading list, booking workflow, and librarian dashboard.
 
 ## License
 
