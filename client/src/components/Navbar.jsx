@@ -15,10 +15,9 @@ function Navbar() {
         <div className="navbar-links">
           <Link to="/">Browse Books</Link>
 
-          <span className="reading-list-count">
-            Reading List ({readingListCount})
-          </span>
-
+          <Link to="/reading-list" className="reading-list-count">
+  Reading List ({readingListCount})
+</Link>
           <Link to="/booking">Book a Space</Link>
           <Link to="/login">Login</Link>
           <Link to="/register" className="navbar-register">

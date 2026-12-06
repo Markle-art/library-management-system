@@ -279,6 +279,61 @@
   padding: 55px 0;
 }
 
+/* Reading List */
+.reading-list-page {
+  width: min(1100px, 92%);
+  margin: 0 auto;
+  padding: 64px 0;
+}
+
+.empty-reading-list {
+  padding: 40px;
+  text-align: center;
+  background: white;
+  border: 1px solid #e9e7df;
+  border-radius: 12px;
+}
+
+.empty-reading-list h2 {
+  font-family: 'Playfair Display', serif;
+}
+
+.empty-reading-list p {
+  color: #77766e;
+}
+
+.reading-list-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 20px;
+}
+
+.reading-list-actions button,
+.remove-reading-list-button {
+  padding: 10px 14px;
+  border: 1px solid #98612d;
+  border-radius: 7px;
+  background: white;
+  color: #98612d;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.remove-reading-list-button {
+  display: block;
+  margin-top: 14px;
+}
+
+.reading-list-actions button:hover,
+.remove-reading-list-button:hover {
+  background: #98612d;
+  color: white;
+}
+
+.reading-list-page .book-grid {
+  margin-top: 20px;
+}
+
 .auth-card {
   display: flex;
   flex-direction: column;
@@ -360,4 +415,228 @@
   padding: 12px;
   font-size: 0.9rem;
   line-height: 1.5;
+}
+/* Admin Dashboard and Book Management */
+
+.admin-page {
+  width: min(1100px, 92%);
+  margin: 0 auto;
+  padding: 64px 0;
+}
+
+.admin-form-section,
+.admin-books-section {
+  margin-top: 36px;
+  padding: 28px;
+  background: white;
+  border: 1px solid #e9e7df;
+  border-radius: 12px;
+}
+
+.admin-form-section h2,
+.admin-books-section h2 {
+  margin-top: 0;
+  font-family: 'Playfair Display', serif;
+}
+
+.admin-book-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.admin-book-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-weight: 600;
+}
+
+.admin-book-form input,
+.admin-book-form select {
+  width: 100%;
+  padding: 11px 12px;
+  border: 1px solid #d8d5cc;
+  border-radius: 7px;
+  font: inherit;
+}
+
+.admin-form-actions,
+.admin-book-actions,
+.admin-pagination {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.admin-form-actions {
+  align-self: end;
+}
+
+.admin-form-actions button,
+.admin-book-actions button,
+.admin-pagination button {
+  padding: 10px 14px;
+  border: 1px solid #98612d;
+  border-radius: 7px;
+  background: white;
+  color: #98612d;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.admin-form-actions button:first-child {
+  background: #98612d;
+  color: white;
+}
+
+.admin-book-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 18px 0;
+  border-bottom: 1px solid #e9e7df;
+}
+
+.admin-book-item h3,
+.admin-book-item p {
+  margin: 4px 0;
+}
+
+.admin-book-item p {
+  color: #77766e;
+}
+
+.admin-book-actions {
+  flex-shrink: 0;
+}
+
+.admin-pagination {
+  justify-content: center;
+  margin-top: 24px;
+}
+
+.admin-pagination button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.success-message {
+  margin-top: 20px;
+  color: #267344;
+}
+
+@media (max-width: 650px) {
+  .admin-book-form {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-book-item {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+.borrow-request-details {
+  min-width: 0;
+}
+
+.borrow-request-details h3 {
+  color: #292821;
+}
+
+.borrow-request-actions {
+  min-width: 220px;
+}
+
+.borrow-request-editor {
+  display: grid;
+  gap: 12px;
+}
+
+.borrow-request-editor label {
+  display: grid;
+  gap: 6px;
+  font-weight: 600;
+}
+
+.borrow-request-editor select,
+.borrow-request-editor input {
+  padding: 10px;
+  border: 1px solid #d8d5cc;
+  border-radius: 7px;
+  font: inherit;
+}
+
+.borrow-request-editor button,
+.refresh-requests-button {
+  padding: 10px 14px;
+  border: 1px solid #98612d;
+  border-radius: 7px;
+  background: white;
+  color: #98612d;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.refresh-requests-button {
+  margin-top: 20px;
+}
+
+@media (max-width: 650px) {
+  .borrow-request-actions {
+    width: 100%;
+    min-width: 0;
+  }
+}
+.booking-details {
+  min-width: 0;
+}
+
+.booking-details h3 {
+  color: #292821;
+}
+
+.booking-actions {
+  min-width: 220px;
+}
+
+.booking-editor {
+  display: grid;
+  gap: 12px;
+}
+
+.booking-editor label {
+  display: grid;
+  gap: 6px;
+  font-weight: 600;
+}
+
+.booking-editor select {
+  padding: 10px;
+  border: 1px solid #d8d5cc;
+  border-radius: 7px;
+  font: inherit;
+}
+
+.booking-editor button,
+.refresh-bookings-button {
+  padding: 10px 14px;
+  border: 1px solid #98612d;
+  border-radius: 7px;
+  background: white;
+  color: #98612d;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.refresh-bookings-button {
+  margin-top: 20px;
+}
+
+@media (max-width: 650px) {
+  .booking-actions {
+    width: 100%;
+    min-width: 0;
+  }
 }

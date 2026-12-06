@@ -6,10 +6,12 @@ import { useReadingList } from '../context/ReadingListContext';
 function BookDetail() {
   const { id } = useParams();
   const { readingList, addBook, removeBook } = useReadingList();
-
   const [book, setBook] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const [borrowLoading, setBorrowLoading] = useState(false);
+  const [borrowMessage, setBorrowMessage] = useState('');
+  const [borrowError, setBorrowError] = useState('');
 
   useEffect(() => {
     const controller = new AbortController();
@@ -76,6 +78,47 @@ function BookDetail() {
       addBook(book);
     }
   }
+  async function handleBorrowRequest() {
+  const token = localStorage.getItem('access_token');
+
+  if (!token) {
+    setBorrowError('Please log in to submit a borrow request.');
+    setBorrowMessage('');
+    return;
+  }
+
+  setBorrowLoading(true);
+  setBorrowError('');
+  setBorrowMessage('');
+
+  try {
+    const response = await fetch(
+      `${import.meta.env.VITE_API_URL}/borrow-requests`,
+      {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({ bookIds: [book.id] }),
+      },
+    );
+
+    const result = await response.json();
+
+    if (!response.ok) {
+      throw new Error(
+        result.message || 'Could not submit borrow request.',
+      );
+    }
+
+    setBorrowMessage('Borrow request submitted successfully.');
+  } catch (err) {
+    setBorrowError(err.message);
+  } finally {
+    setBorrowLoading(false);
+  }
+}
 
   return (
     <main className="detail-page">
@@ -120,8 +163,24 @@ function BookDetail() {
             {isInReadingList
               ? 'Remove from Reading List'
               : 'Add to Reading List'}
+           </button>
+
+          <button
+            type="button"
+            onClick={handleBorrowRequest}
+            disabled={borrowLoading}
+          >
+            {borrowLoading ? 'Submitting...' : 'Request to Borrow'}
           </button>
-        </div>
+
+          {borrowMessage && (
+            <p className="success-message">{borrowMessage}</p>
+          )}
+
+          {borrowError && (
+            <p className="error-message">{borrowError}</p>
+          )}
+           </div>
       </article>
     </main>
   );

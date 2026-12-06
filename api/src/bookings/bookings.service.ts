@@ -64,6 +64,7 @@ export class BookingsService {
       },
     });
   }
+
   async findSpaces() {
     return this.prisma.space.findMany({
       orderBy: {
@@ -71,6 +72,7 @@ export class BookingsService {
       },
     });
   }
+
   async findAll() {
     return this.prisma.booking.findMany({
       include: {
@@ -85,6 +87,31 @@ export class BookingsService {
       },
       orderBy: {
         startTime: 'asc',
+      },
+    });
+  }
+
+  async updateStatus(id: number, status: BookingStatus) {
+    const booking = await this.prisma.booking.findUnique({
+      where: { id },
+    });
+
+    if (!booking) {
+      throw new NotFoundException('Booking not found.');
+    }
+
+    return this.prisma.booking.update({
+      where: { id },
+      data: { status },
+      include: {
+        user: {
+          select: {
+            id: true,
+            name: true,
+            email: true,
+          },
+        },
+        space: true,
       },
     });
   }
